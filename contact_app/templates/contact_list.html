@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}My Contacts{% endblock %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-lg">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">My Contacts</h1>
+        <a href="{% url 'create_contact' %}" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Add New Contact</a>
+    </div>
+
+    {% if contacts %}
+    <ul class="divide-y divide-gray-200">
+        {% for contact in contacts %}
+        <li class="py-4 flex justify-between items-center">
+            <div>
+                <h2 class="text-xl font-semibold text-gray-900">{{ contact.name }}</h2>
+                {% if contact.email %}<p class="text-gray-600">Email: {{ contact.email }}</p>{% endif %}
+                {% if contact.phone %}<p class="text-gray-600">Phone: {{ contact.phone }}</p>{% endif %}
+            </div>
+            <div class="space-x-2">
+                <a href="{% url 'edit_contact' contact.pk %}" class="text-blue-600 hover:text-blue-800">Edit</a>
+                <a href="{% url 'delete_contact' contact.pk %}" class="text-red-600 hover:text-red-800">Delete</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-gray-500 text-center">You don't have any contacts yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
